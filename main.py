@@ -27,6 +27,10 @@ def main() -> int:
     if "\n" in TEXT:
         print("error: entry must be a single line", file=sys.stderr)
         return 1
+    # One sentence, not a setup: exactly one terminal stop, at the end.
+    if TEXT.count(".") != 1 or not TEXT.endswith("."):
+        print("error: entry must be exactly one sentence", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
